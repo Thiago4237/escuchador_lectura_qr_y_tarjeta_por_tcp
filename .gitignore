@@ -52,3 +52,6 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Configuración local — contiene cadenas de conexión, claves y puertos sensibles
+appsettings.json

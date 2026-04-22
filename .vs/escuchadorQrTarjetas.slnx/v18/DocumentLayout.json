@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|c:\\users\\desarrollos-2\\desktop\\actualizaciones\\escuchadorqrtarjetas\\escuchadorqrtarjetas\\appsettingsdevelop.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|solutionrelative:escuchadorqrtarjetas\\appsettingsdevelop.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|c:\\users\\desarrollos-2\\desktop\\actualizaciones\\escuchadorqrtarjetas\\escuchadorqrtarjetas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|solutionrelative:escuchadorqrtarjetas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|c:\\users\\desarrollos-2\\desktop\\actualizaciones\\escuchadorqrtarjetas\\escuchadorqrtarjetas\\services\\usecases\\procesaraccesousecase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|solutionrelative:escuchadorqrtarjetas\\services\\usecases\\procesaraccesousecase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|c:\\users\\desarrollos-2\\desktop\\actualizaciones\\escuchadorqrtarjetas\\escuchadorqrtarjetas\\services\\communication\\tcpclienthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|solutionrelative:escuchadorqrtarjetas\\services\\communication\\tcpclienthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|c:\\users\\desarrollos-2\\desktop\\actualizaciones\\escuchadorqrtarjetas\\escuchadorqrtarjetas\\domain\\constants\\mensajesdelsistema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|solutionrelative:escuchadorqrtarjetas\\domain\\constants\\mensajesdelsistema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|c:\\users\\desarrollos-2\\desktop\\actualizaciones\\escuchadorqrtarjetas\\escuchadorqrtarjetas\\services\\procesartrama.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D0884AB-60DB-92EE-793D-DE75624903F6}|escuchadorQrTarjetas\\escuchadorQrTarjetas.csproj|solutionrelative:escuchadorqrtarjetas\\services\\procesartrama.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 412,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettingsDevelop.json",
+              "DocumentMoniker": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\appsettingsDevelop.json",
+              "RelativeDocumentMoniker": "escuchadorQrTarjetas\\appsettingsDevelop.json",
+              "ToolTip": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\appsettingsDevelop.json",
+              "RelativeToolTip": "escuchadorQrTarjetas\\appsettingsDevelop.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-22T21:10:51.024Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MensajesDelSistema.cs",
+              "DocumentMoniker": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Domain\\Constants\\MensajesDelSistema.cs",
+              "RelativeDocumentMoniker": "escuchadorQrTarjetas\\Domain\\Constants\\MensajesDelSistema.cs",
+              "ToolTip": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Domain\\Constants\\MensajesDelSistema.cs",
+              "RelativeToolTip": "escuchadorQrTarjetas\\Domain\\Constants\\MensajesDelSistema.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAIAwwFgAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:45:35.497Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProcesarTrama.cs",
+              "DocumentMoniker": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Services\\ProcesarTrama.cs",
+              "RelativeDocumentMoniker": "escuchadorQrTarjetas\\Services\\ProcesarTrama.cs",
+              "ToolTip": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Services\\ProcesarTrama.cs",
+              "RelativeToolTip": "escuchadorQrTarjetas\\Services\\ProcesarTrama.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:29:11.451Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TcpClientHandler.cs",
+              "DocumentMoniker": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Services\\Communication\\TcpClientHandler.cs",
+              "RelativeDocumentMoniker": "escuchadorQrTarjetas\\Services\\Communication\\TcpClientHandler.cs",
+              "ToolTip": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Services\\Communication\\TcpClientHandler.cs",
+              "RelativeToolTip": "escuchadorQrTarjetas\\Services\\Communication\\TcpClientHandler.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAIAwwFcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T20:18:29.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\appsettings.json",
+              "RelativeDocumentMoniker": "escuchadorQrTarjetas\\appsettings.json",
+              "ToolTip": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\appsettings.json",
+              "RelativeToolTip": "escuchadorQrTarjetas\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-21T19:19:19.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProcesarAccesoUseCase.cs",
+              "DocumentMoniker": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Services\\UseCases\\ProcesarAccesoUseCase.cs",
+              "RelativeDocumentMoniker": "escuchadorQrTarjetas\\Services\\UseCases\\ProcesarAccesoUseCase.cs",
+              "ToolTip": "C:\\Users\\DESARROLLOS-2\\Desktop\\actualizaciones\\escuchadorQrTarjetas\\escuchadorQrTarjetas\\Services\\UseCases\\ProcesarAccesoUseCase.cs",
+              "RelativeToolTip": "escuchadorQrTarjetas\\Services\\UseCases\\ProcesarAccesoUseCase.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAIAwwJwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-21T16:13:39.83Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
