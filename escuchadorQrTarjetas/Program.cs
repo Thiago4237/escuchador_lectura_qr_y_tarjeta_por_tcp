@@ -1,6 +1,7 @@
 ﻿using escuchadorQrTarjetas.Domain.Models;
 using escuchadorQrTarjetas.Interfaces;
 using escuchadorQrTarjetas.Services;
+using escuchadorQrTarjetas.Services.Communication;
 using escuchadorQrTarjetas.Services.Comunication;
 using escuchadorQrTarjetas.Services.Logger;
 using escuchadorQrTarjetas.Services.Persistence;
@@ -33,16 +34,16 @@ MostrarPantallaConfigLista();
 
 // activacion del servidor TCP
 var servidor = provider.GetRequiredService<ServidorTcp>();
-await servidor.IniciarAsync(cts.Token);
+var servidorComandos = provider.GetRequiredService<ServidorTcpComandos>();
+
+await Task.WhenAll(
+    servidor.IniciarAsync(cts.Token),
+    servidorComandos.IniciarAsync(cts.Token)
+);
 
 // cuando se finaliza el servidor
 Log(InformacionGeneral.CierreDelSistema);
 MostrarPantallaDespedida();
-
-#endregion
-
-#region BUHO
-
 
 #endregion
 
@@ -109,14 +110,17 @@ static ServiceProvider RegistrarServicios(IConfiguration config)
         services.AddSingleton<IMapeoUsoEnum, MapeoUsoEnums>();
         services.AddSingleton<IProcesarTrama, ProcesarTrama>();
         services.AddSingleton<ILoggerService, FileLogger>();
-
+        
         // comunicación — Scoped: una instancia por conexión TCP
         services.AddScoped<RespuestaBuilder>();
         services.AddScoped<ICasoUsoAcceso, ProcesarAccesoUseCase>();
         services.AddScoped<TcpClientHandler>();
+        services.AddScoped<ProcesarComandoRemoto>();
 
         // servidor — Singleton: vive toda la vida de la app
         services.AddSingleton<ServidorTcp>();
+        services.AddSingleton<ServidorTcpComandos>();
+        services.AddSingleton<AdminConexionesActivas>();
 
         Log(InformacionGeneral.RegistroDeServiciosCorrecto);
 

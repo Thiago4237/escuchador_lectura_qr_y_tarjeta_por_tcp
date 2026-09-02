@@ -1,6 +1,8 @@
 ﻿using escuchadorQrTarjetas.Domain.Constants;
+using escuchadorQrTarjetas.Domain.Enums;
 using escuchadorQrTarjetas.Domain.Models;
 using escuchadorQrTarjetas.Interfaces;
+using escuchadorQrTarjetas.Services.Communication;
 using System.Net.Sockets;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
@@ -16,6 +18,7 @@ internal class TcpClientHandler
     private readonly IProcesarTrama _parser;
     private readonly ILoggerService _logger;
     private readonly ICasoUsoAcceso _useCase;
+    private readonly AdminConexionesActivas _adminConexiones;
 
     /// <summary>
     /// constructor de la clase, todo va por inyeccion de dependencias
@@ -28,17 +31,18 @@ internal class TcpClientHandler
         TcpSettings settings,
         IProcesarTrama parser,
         ILoggerService logger,
-        ICasoUsoAcceso useCase
+        ICasoUsoAcceso useCase,
+        AdminConexionesActivas adminConexiones
     ) {
         _settings = settings;
         _parser = parser;
         _logger = logger;
         _useCase = useCase;
+        _adminConexiones = adminConexiones;
     }
 
     /// <summary>
     /// Punto de entrada por conexión: lee la trama, la procesa y escribe la respuesta.
-    /// El stream no se dispone aquí — el TcpClient owner lo gestiona.
     /// </summary>
     /// <param name="client"></param>
     /// <param name="ip"></param>
@@ -48,6 +52,7 @@ internal class TcpClientHandler
     {
         // inicializa el stream
         var stream = client.GetStream();
+        LecturaDispositivo? lectura = null;
 
         try
         {
@@ -60,20 +65,52 @@ internal class TcpClientHandler
 
             // toma la trama recibida en bytes y la transforma en un modelo que 
             // simplifica el uso de de los datos para toma de decisiones
-            var lectura = _parser.Parsear(bytes, ip);
+            lectura = _parser.Parsear(bytes, ip);
 
-            // segun la informacion de la lectura de la trama realiza la 
-            // actividad correspondiente
-            var respuestaBytes = await _useCase.EjecutarAsync(lectura);
-
-            // segun la respuesta asociada realiza la escritura de la respuesta 
-            // en caso de ser por tarjeta o cedula tambien hace las configuraciones extras
-            if (respuestaBytes is not null)
+            // Registrar la conexión activa con el ID del equipo
+            var clienteActivo = new ClienteActivo
             {
+                IdEquipo = lectura.IpLector,
+                Ip = ip,
+                Cliente = client,
+                Stream = stream,
+                ConexionEn = DateTime.Now
+            };
+
+            _adminConexiones.Registrar(lectura.IpLector, clienteActivo);
+            await _logger.EscribirAsync($"Dispositivo registrado: {lectura.IpLector}", ip);
+
+            byte[]? respuestaBytes = null;
+
+            if (lectura?.EstadoTrama == EnumObjetivoTrama.ESTADO_LECTOR)
+            {
+                respuestaBytes = await _useCase.EjecutarAsync(lectura);
+
                 await stream.WriteAsync(respuestaBytes, ct);
                 await stream.FlushAsync(ct);
             }
 
+
+            // MANTENER CONEXIÓN ABIERTA
+            while (!ct.IsCancellationRequested)
+            {
+                bytes = await LeerTramaAsync(stream, ip, ct);
+                if (bytes is null) break; // Cliente cerró
+
+                lectura = _parser.Parsear(bytes, ip);
+
+                // segun la informacion de la lectura de la trama realiza la 
+                // actividad correspondiente
+                respuestaBytes = await _useCase.EjecutarAsync(lectura);
+
+                // segun la respuesta asociada realiza la escritura de la respuesta 
+                // en caso de ser por tarjeta o cedula tambien hace las configuraciones extras
+                if (respuestaBytes is not null)
+                {
+                    await stream.WriteAsync(respuestaBytes, ct);
+                    await stream.FlushAsync(ct);
+                }
+            }
         }
         catch (OperationCanceledException)
         {
@@ -83,12 +120,11 @@ internal class TcpClientHandler
         {
             await _logger.EscribirAsync($"{ComunicacionConEquipos.ErrorProcesandoCliente} -- {ex.Message}", ip);
         }
-        // sin importar si hay fallos o no realiza el cierre del stream 
         finally
         {
+            // Solo aquí se desconecta
+            //_adminConexiones.Remover(lectura?.IpLector ?? "desconocido");
             await _logger.EscribirAsync(ComunicacionConEquipos.CierreDeConexion, ip);
-            // no llamar client.Close() — el caller (ServidorTcp) lo dispone con using
-            //client.Close();
         }
     }
 

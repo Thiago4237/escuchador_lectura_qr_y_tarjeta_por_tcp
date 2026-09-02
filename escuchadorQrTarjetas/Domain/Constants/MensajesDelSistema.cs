@@ -99,6 +99,8 @@ public static class MensajesDelSistema
         public const string DatoDeRespuestaNecesario = "Es necesario indicar el objetivo de respuesta";
 
         public const string ErrorProcesandoCliente = "Error al procesar la peticion del cliente";
+
+        public const string ComandoRemotoProcesado = "La apertura remota fue activada correctamente, puede continuar con el ingreso.";
     }
 
     /// <summary>
