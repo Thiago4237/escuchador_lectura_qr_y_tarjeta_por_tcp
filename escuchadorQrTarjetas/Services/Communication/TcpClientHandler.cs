@@ -2,11 +2,10 @@
 using escuchadorQrTarjetas.Domain.Enums;
 using escuchadorQrTarjetas.Domain.Models;
 using escuchadorQrTarjetas.Interfaces;
-using escuchadorQrTarjetas.Services.Communication;
 using System.Net.Sockets;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
-namespace escuchadorQrTarjetas.Services.Comunication;
+namespace escuchadorQrTarjetas.Services.Communication;
 
 /// <summary>
 /// Controla la lectura de trama y escritura de respuesta para una conexión TCP.
@@ -33,7 +32,8 @@ internal class TcpClientHandler
         ILoggerService logger,
         ICasoUsoAcceso useCase,
         AdminConexionesActivas adminConexiones
-    ) {
+    )
+    {
         _settings = settings;
         _parser = parser;
         _logger = logger;

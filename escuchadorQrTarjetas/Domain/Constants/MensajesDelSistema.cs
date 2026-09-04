@@ -21,12 +21,13 @@ public static class MensajesDelSistema
         public const string CargaDeParametrosIniciales = "Inicio de la carga de los parametros inicales";
         public const string CargaDeParametrosInicialesCorrecta = "Carga de configuracion basica correcta";
         public const string ErrorAlObtenerSeccionDeParametros = "La seccion indicada para la carga de parametrizacion basica no esta presente";
-        
+
         public const string FalloDeCargaDeInformacion = "Error al cargar la configuracion a utilizar";
         public const string ErrorAlCargarParametrosIniciales = "No se pudo cargar la informacion de los parametros iniciales";
 
         public const string IncializacionServidorTcp = "Se inicializa el servidor TCP";
         public const string ServidorTcpActivo = "Servidor TCP activo";
+        public const string ServidorTcpComandosActivo = "Servidor TCP para comandos activo";
         public const string DetencionManualServidorTcp = "Se detiene el servidor TCP por indicacion del usuario con comando manual";
         public const string ErrorEnServidorTcp = "Error critico en el servidor";
         public const string DetencionServidorTcp = "Se detiene el servidor TCP";
@@ -39,6 +40,7 @@ public static class MensajesDelSistema
         public const string DireccionIp = "Direccion Ip del equipo: ";
         public const string DireccionIpServidorNoValida = "La IP de servidor configurada no es valida";
         public const string ServidorActivoEN = "El servidor esta corriendo en:";
+        public const string ServidorComandosActivoEN = "El servidor para comandos remotos esta corriendo en:";
 
         public const string TipoHardware = "El tipo de hardware es: ";
         public const string TipoDatos = "Tipo de dato es: ";
@@ -52,7 +54,7 @@ public static class MensajesDelSistema
     public static class BaseDatos
     {
         public const string ErrorDeParametrizacionBase = "Hace falta la configuracion de la cadena de conexion.";
-        
+
         public const string ObtencionPuertoBase = "Se realiza consulta del puerto base usado para configuracion TCP";
         public const string ErrorObtencionPuertoBase = "No se logro obtener la informacion del puerto TCP base configurado";
         public const string PuertoBase = "El puerto registrado para configuracion TCP es:";
@@ -60,7 +62,7 @@ public static class MensajesDelSistema
         public const string ErrorEstadoLector = "Error al obtener el estado del lector desde la base de datos";
         public const string ErrorEstadoForzadoCierre = "Error al obtener el estado del forzado de cierre desde la base de datos";
         public const string ErrorComprobacionValidacion = "Error al comprobar validacion de acceso";
-        
+
         public const string RetornoDePlNoValido = "La respuesta del PL no es valida para la operacion";
         public const string RetornoDePlVacia = "La respuesta del PL fue sin informacion";
 
@@ -79,19 +81,19 @@ public static class MensajesDelSistema
     {
 
         public const string ConexionAceptada = "Conexion de comunicacion Aceptada";
-        
+
         public const string CierreDeConexion = "Conexion de comunicacion finalizada";
         public const string CierreDeConexionPorCliente = "Se finaliza la conexion por peticion del cliente";
         public const string CierreDeConexionPorTimeOut = "Conexion de comunicacion finalizada por tiempo excedido";
-        
+
         public const string ActivandoLector = "Se esta activando el lector";
         public const string InactivandoLector = "El lector esta siendo inactivado";
         public const string LectorInactivo = "El lector esta inactivado";
-        
+
         public const string EstadoLector = "Estado del lector: ";
         public const string RecepcionComandoAck = "Se recibio comando ACK";
         public const string EnvioComandoAck = "Se envio comando ACK al lector";
-        
+
         public const string CerradoAutomatico = "Proceso de cerrado automatico iniciado";
         public const string ErrorEnCerradoAutomatico = "No se pudo realizar el cerrado automatico";
         public const string CerradoAutomaticoFueraDeHorario = "El cerrado automaticoesta fuera de rango horario";
@@ -110,7 +112,7 @@ public static class MensajesDelSistema
     {
         public const string TramaNoValida = "la trama recibida no tiene la estructura requerida";
         public const string ErrorDeProcesamiento = "No se pudo realizar el proceso de manipulacion de trama";
-     
+
         public const string FormatoUtf8 = "Informacion obtenida en formato UTF8";
         public const string TramaIncorrecta = "La trama recibida no esta formada de forma correcta para este sistema";
 
@@ -121,7 +123,7 @@ public static class MensajesDelSistema
 
         public const string ErrorEnFormatoDeFechaQr = "El formato de la fecha en el QR no es valido, debe ser: dd/mm/aaaa";
         public const string ErrorEnFormatoDeHoraQr = "El formato de la hora en el QR no es valido, debe ser: hh:mm:ss";
-        
+
         public const string QrNoValido = "La informacion del QR leido no es valida para el sistema";
         public const string QrExpirado = "El Qr leido esta expirado";
         public const string QrActivo = "El Qr leido esta activo";
@@ -138,7 +140,7 @@ public static class MensajesDelSistema
 
         public const string CedulaLeida = "La cedula leida es: ";
         public const string TarjetaCedulaErronea = "La tarjeta o cedula leida presentan un error en el sistema";
-        
+
         public const string LecturaNoValidaOQRVencido = "La lecura no ha sido valida, si usa qr posiblemente este este expirado o no tenga la trama correcta";
 
     }

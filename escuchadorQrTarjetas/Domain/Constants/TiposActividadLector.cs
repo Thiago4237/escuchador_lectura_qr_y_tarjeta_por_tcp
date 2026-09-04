@@ -6,7 +6,7 @@
 /// </summary>
 public static class TiposActividadLector
 {
-    public const string ESTADO  = "LEC_ESTADO";
-    public const string ACCESO  = "ACCESO";
-    public const string LOGS    = "LOGS";
+    public const string ESTADO = "LEC_ESTADO";
+    public const string ACCESO = "ACCESO";
+    public const string LOGS = "LOGS";
 }

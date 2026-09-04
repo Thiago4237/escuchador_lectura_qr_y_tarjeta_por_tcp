@@ -2,7 +2,6 @@
 using escuchadorQrTarjetas.Interfaces;
 using escuchadorQrTarjetas.Services;
 using escuchadorQrTarjetas.Services.Communication;
-using escuchadorQrTarjetas.Services.Comunication;
 using escuchadorQrTarjetas.Services.Logger;
 using escuchadorQrTarjetas.Services.Persistence;
 using escuchadorQrTarjetas.Services.Security;
@@ -10,6 +9,8 @@ using escuchadorQrTarjetas.Services.UseCases;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using System.Net;
+using System.Net.Sockets;
 using static escuchadorQrTarjetas.Buho;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
@@ -110,7 +111,7 @@ static ServiceProvider RegistrarServicios(IConfiguration config)
         services.AddSingleton<IMapeoUsoEnum, MapeoUsoEnums>();
         services.AddSingleton<IProcesarTrama, ProcesarTrama>();
         services.AddSingleton<ILoggerService, FileLogger>();
-        
+
         // comunicación — Scoped: una instancia por conexión TCP
         services.AddScoped<RespuestaBuilder>();
         services.AddScoped<ICasoUsoAcceso, ProcesarAccesoUseCase>();
@@ -160,15 +161,18 @@ static CancellationTokenSource ConfigurarCancelacion()
 static async Task<bool> InicializarPuertoAsync(ServiceProvider provider, IConfiguration config)
 {
     Log(BaseDatos.ObtencionPuertoBase);
-    
+
     try
     {
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<IDatabaseService>();
         var puerto = await db.ObtenerPuertoSocketAsync();
+        var puertoComandos = await db.ObtenerPuertoComandosAsync();
 
         var tcpSettings = provider.GetRequiredService<TcpSettings>();
         tcpSettings.Puerto = int.Parse(puerto);
+        tcpSettings.PuertoComandoRemoto = int.Parse(puertoComandos);
+        tcpSettings.IpServidor = ObtenerIpLocal() ?? "0.0.0.0";
 
         Log($"{BaseDatos.PuertoBase} {tcpSettings.Puerto}");
         return true;
@@ -178,6 +182,19 @@ static async Task<bool> InicializarPuertoAsync(ServiceProvider provider, IConfig
         LogError($"{BaseDatos.ErrorObtencionPuertoBase} -- {ex.Message}");
         return false;
     }
+}
+
+/// <summary>
+/// esta funcion se encarga de obtener la ip del 
+/// servidor donde corre el aplicativo
+/// </summary>
+/// <returns></returns>
+static string ObtenerIpLocal()
+{
+    using var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, 0);
+    socket.Connect("8.8.8.8", 65530);
+    var endPoint = socket.LocalEndPoint as IPEndPoint;
+    return endPoint?.Address.ToString() ?? "0.0.0.0";
 }
 
 /// <summary>

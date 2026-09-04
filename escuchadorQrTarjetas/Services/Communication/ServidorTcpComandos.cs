@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
+using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
 namespace escuchadorQrTarjetas.Services.Communication;
 
@@ -32,10 +33,21 @@ public class ServidorTcpComandos
     {
         try
         {
-            var listener = new TcpListener(IPAddress.Parse(_settings.IpServidor), 12355);
+            await _logger.EscribirAsync(InformacionGeneral.ServidorTcpComandosActivo);
+
+            // configuraa la direccion y el escuchador
+            if (!IPAddress.TryParse(_settings.IpServidor, out var direccion))
+            {
+                var msn = $"{InformacionGeneral.DireccionIpServidorNoValida} -- '{_settings.IpServidor}'";
+                await _logger.EscribirAsync(msn);
+                throw new InvalidOperationException(msn);
+            }
+
+            var listener = new TcpListener(direccion, _settings.PuertoComandoRemoto);
             listener.Start();
 
-            await _logger.EscribirAsync($"Servidor de comandos activo en puerto 12355");
+            await _logger.EscribirAsync($"{InformacionGeneral.ServidorComandosActivoEN} {_settings.IpServidor}:{_settings.PuertoComandoRemoto}");
+
 
             while (!ct.IsCancellationRequested)
             {

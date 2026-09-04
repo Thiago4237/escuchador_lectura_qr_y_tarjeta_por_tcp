@@ -13,4 +13,5 @@ public interface IDatabaseService
     Task<EnumForzadoPuerta> ObtenerEstadoForzadoAsync(string ip);
     Task<RespuestaPlActividad> ValidarAccesoTarjetaAsync(string tipo, string ip, string serial, string cufe);
     Task<string> ObtenerPuertoSocketAsync();
+    Task<string> ObtenerPuertoComandosAsync();
 }

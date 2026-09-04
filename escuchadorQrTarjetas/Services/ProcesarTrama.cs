@@ -43,12 +43,12 @@ public class ProcesarTrama : IProcesarTrama
         var longitud = trama.Length;
         var cuerpo = ExtraerCuerpoTrama(trama);
         var tramaUtf8 = Encoding.UTF8.GetString(cuerpo);
-        
+
         // validaciones de tipo de lectura realizada 
         var esQrPropio = longitud == 51;
         var esQrDian = _manejoQr.UsoDeQrCufe.ToUpper().Equals(Acronimos.Si) && longitud == 107 && tramaUtf8.ToUpper().Contains(Acronimos.Cufe);
         var esBase = !esQrPropio && !esQrDian;
-        
+
         // variables con valores por defecto
         var cufe = Acronimos.NoAplica;
         var valido = true;
@@ -65,7 +65,7 @@ public class ProcesarTrama : IProcesarTrama
         else if (esQrPropio)
         {
             (tramaUtf8, valido, mensajeApoyo) = ProcesarQrPropio(tramaUtf8);
-            
+
             if (valido)
             {
                 trama = ConstruirTramaCedula(tramaUtf8);
@@ -134,6 +134,12 @@ public class ProcesarTrama : IProcesarTrama
             return (Acronimos.NoAplica, false, $"{LecturaDeDatos.CedulaQrNoValida} -- {datosQr[0]}");
         }
 
+        bool qrInvitado = (datosQr?[2] == "INV");
+        if (qrInvitado)
+        {
+            datosQr?[2] = "00:00:00";
+        }
+
         // parsear fecha
         if (!DateTime.TryParseExact($"{datosQr[1]} {datosQr[2]}", "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var fechaQr))
         {
@@ -147,7 +153,7 @@ public class ProcesarTrama : IProcesarTrama
         var diferenciaEnMinutos = (long)(ahora - fechaQr).TotalMinutes;
 
         // QR vencido
-        if (diferenciaEnMinutos >= _manejoQr.MaximoMinutosVida)
+        if (diferenciaEnMinutos >= _manejoQr.MaximoMinutosVida && !qrInvitado)
         {
             return (Acronimos.NoAplica, false, $"{LecturaDeDatos.QrExpirado} -- {informacionEncriptada}");
         }

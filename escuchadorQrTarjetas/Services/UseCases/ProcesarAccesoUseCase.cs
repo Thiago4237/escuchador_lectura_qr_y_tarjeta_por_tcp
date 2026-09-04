@@ -2,7 +2,7 @@
 using escuchadorQrTarjetas.Domain.Enums;
 using escuchadorQrTarjetas.Domain.Models;
 using escuchadorQrTarjetas.Interfaces;
-using escuchadorQrTarjetas.Services.Comunication;
+using escuchadorQrTarjetas.Services.Communication;
 using System.Text;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
@@ -32,7 +32,8 @@ public class ProcesarAccesoUseCase : ICasoUsoAcceso
         IDatabaseService db,
         RespuestaBuilder respuesta,
         ILoggerService logger
-    ) {
+    )
+    {
         _db = db;
         _respuesta = respuesta;
         _logger = logger;
@@ -70,19 +71,19 @@ public class ProcesarAccesoUseCase : ICasoUsoAcceso
             return lectura.EstadoTrama switch
             {
                 // pregunta si el lector esta activo o no
-                EnumObjetivoTrama.ESTADO_LECTOR         => await ProcesarEstadoLectorAsync(ip),
+                EnumObjetivoTrama.ESTADO_LECTOR => await ProcesarEstadoLectorAsync(ip),
                 // procesa la solicitud de validacion para definir si "pasa" o no
-                EnumObjetivoTrama.CEDULA_O_TARJETA      => await ProcesarValidacionAsync(lectura),
+                EnumObjetivoTrama.CEDULA_O_TARJETA => await ProcesarValidacionAsync(lectura),
                 // procesa comadno ACK
-                EnumObjetivoTrama.COMANDO_ACK           => await ProcesarAckAsync(ip),
+                EnumObjetivoTrama.COMANDO_ACK => await ProcesarAckAsync(ip),
                 // cierre automatico de salones PBD 
-                EnumObjetivoTrama.CIERRE_AUTOMATICO     => await ProcesarCierreAutomaticoAsync(ip),
+                EnumObjetivoTrama.CIERRE_AUTOMATICO => await ProcesarCierreAutomaticoAsync(ip),
                 // registro de actividad
-                EnumObjetivoTrama.REGISTRO_ACTIVIDAD    => await ProcesarRegistroActividadAsync(lectura),
+                EnumObjetivoTrama.REGISTRO_ACTIVIDAD => await ProcesarRegistroActividadAsync(lectura),
                 // valor por defecto en caso de que no coincida con una funcionalidad real
                 _ => await ProcesarDefectoAsync(lectura)
             };
-            
+
         }
         catch (Exception ex)
         {
@@ -90,7 +91,7 @@ public class ProcesarAccesoUseCase : ICasoUsoAcceso
             return _respuesta.Construir((int)EnumRespuestaObjetivo.noValido);
         }
 
-        
+
     }
 
 
@@ -143,7 +144,7 @@ public class ProcesarAccesoUseCase : ICasoUsoAcceso
                 if (!long.TryParse(lectura.TramaUtf8.ToUpper().Replace(Acronimos.IndicativoTarjeta, ""), out var _))
                 {
                     await _logger.EscribirAsync($"{LecturaDeDatos.TarjetaNoValida} -- {lectura.TramaUtf8}", ip);
-                    return  _respuesta.Construir((int)EnumRespuestaObjetivo.tarjetaNoValida);
+                    return _respuesta.Construir((int)EnumRespuestaObjetivo.tarjetaNoValida);
                 }
             }
 
@@ -154,7 +155,7 @@ public class ProcesarAccesoUseCase : ICasoUsoAcceso
             var resultado = await _db.ValidarAccesoTarjetaAsync(TiposActividadLector.ACCESO, ip, lectura.TramaUtf8, lectura.Cufe);
 
             // si el lector esta inactivo no vale la pena seguir procesando
-            if(resultado.CodigoRespuesta == EnumRespuestasSolicitud.LECTOR_INACTIVO)
+            if (resultado.CodigoRespuesta == EnumRespuestasSolicitud.LECTOR_INACTIVO)
             {
                 // respuesta de lector no activo
                 await _logger.EscribirAsync(ComunicacionConEquipos.LectorInactivo, ip);
@@ -390,5 +391,5 @@ public class ProcesarAccesoUseCase : ICasoUsoAcceso
 
 
     #endregion
-    
+
 }

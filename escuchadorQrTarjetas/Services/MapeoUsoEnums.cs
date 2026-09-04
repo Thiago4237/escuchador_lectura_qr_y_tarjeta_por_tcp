@@ -35,7 +35,7 @@ internal class MapeoUsoEnums : IMapeoUsoEnum
         {
             return codigo == 0 ? EnumEstadoLector.ACTIVO : EnumEstadoLector.INACTIVO;
         }
-        
+
         return EnumEstadoLector.INACTIVO;
     }
 

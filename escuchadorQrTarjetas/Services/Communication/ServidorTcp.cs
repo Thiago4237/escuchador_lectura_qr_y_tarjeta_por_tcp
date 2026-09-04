@@ -5,7 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
-namespace escuchadorQrTarjetas.Services.Comunication;
+namespace escuchadorQrTarjetas.Services.Communication;
 
 /// <summary>
 /// Escucha conexiones TCP entrantes y despacha cada cliente
