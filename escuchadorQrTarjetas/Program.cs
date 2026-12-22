@@ -1,7 +1,7 @@
 ﻿using escuchadorQrTarjetas.Domain.Models;
 using escuchadorQrTarjetas.Interfaces;
 using escuchadorQrTarjetas.Services;
-using escuchadorQrTarjetas.Services.Comunication;
+using escuchadorQrTarjetas.Services.Communication;
 using escuchadorQrTarjetas.Services.Logger;
 using escuchadorQrTarjetas.Services.Persistence;
 using escuchadorQrTarjetas.Services.Security;
@@ -9,6 +9,8 @@ using escuchadorQrTarjetas.Services.UseCases;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using System.Net;
+using System.Net.Sockets;
 using static escuchadorQrTarjetas.Buho;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
@@ -33,16 +35,16 @@ MostrarPantallaConfigLista();
 
 // activacion del servidor TCP
 var servidor = provider.GetRequiredService<ServidorTcp>();
-await servidor.IniciarAsync(cts.Token);
+var servidorComandos = provider.GetRequiredService<ServidorTcpComandos>();
+
+await Task.WhenAll(
+    servidor.IniciarAsync(cts.Token),
+    servidorComandos.IniciarAsync(cts.Token)
+);
 
 // cuando se finaliza el servidor
 Log(InformacionGeneral.CierreDelSistema);
 MostrarPantallaDespedida();
-
-#endregion
-
-#region BUHO
-
 
 #endregion
 
@@ -114,9 +116,12 @@ static ServiceProvider RegistrarServicios(IConfiguration config)
         services.AddScoped<RespuestaBuilder>();
         services.AddScoped<ICasoUsoAcceso, ProcesarAccesoUseCase>();
         services.AddScoped<TcpClientHandler>();
+        services.AddScoped<ProcesarComandoRemoto>();
 
         // servidor — Singleton: vive toda la vida de la app
         services.AddSingleton<ServidorTcp>();
+        services.AddSingleton<ServidorTcpComandos>();
+        services.AddSingleton<AdminConexionesActivas>();
 
         Log(InformacionGeneral.RegistroDeServiciosCorrecto);
 
@@ -156,15 +161,20 @@ static CancellationTokenSource ConfigurarCancelacion()
 static async Task<bool> InicializarPuertoAsync(ServiceProvider provider, IConfiguration config)
 {
     Log(BaseDatos.ObtencionPuertoBase);
-    
+
     try
     {
         await using var scope = provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<IDatabaseService>();
         var puerto = await db.ObtenerPuertoSocketAsync();
+        var puertoComandos = await db.ObtenerPuertoComandosAsync();
 
         var tcpSettings = provider.GetRequiredService<TcpSettings>();
         tcpSettings.Puerto = int.Parse(puerto);
+        tcpSettings.PuertoComandoRemoto = int.Parse(puertoComandos);
+        tcpSettings.IpServidor = "0.0.0.0";
+        // no se usa la ip del equipo ya que los comandos remotos requeririan cambio en el codigo de envio
+        //tcpSettings.IpServidor = ObtenerIpLocal() ?? "0.0.0.0"; 
 
         Log($"{BaseDatos.PuertoBase} {tcpSettings.Puerto}");
         return true;
@@ -174,6 +184,19 @@ static async Task<bool> InicializarPuertoAsync(ServiceProvider provider, IConfig
         LogError($"{BaseDatos.ErrorObtencionPuertoBase} -- {ex.Message}");
         return false;
     }
+}
+
+/// <summary>
+/// esta funcion se encarga de obtener la ip del 
+/// servidor donde corre el aplicativo
+/// </summary>
+/// <returns></returns>
+static string ObtenerIpLocal()
+{
+    using var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, 0);
+    socket.Connect("8.8.8.8", 65530);
+    var endPoint = socket.LocalEndPoint as IPEndPoint;
+    return endPoint?.Address.ToString() ?? "0.0.0.0";
 }
 
 /// <summary>

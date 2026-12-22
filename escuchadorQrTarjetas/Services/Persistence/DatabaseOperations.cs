@@ -3,7 +3,6 @@ using escuchadorQrTarjetas.Domain.Constants;
 using escuchadorQrTarjetas.Domain.Enums;
 using escuchadorQrTarjetas.Domain.Models;
 using escuchadorQrTarjetas.Interfaces;
-using Microsoft.Extensions.Logging;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
 namespace escuchadorQrTarjetas.Services.Persistence;
@@ -43,6 +42,18 @@ public class DatabaseOperations : IDatabaseService
     }
 
     /// <summary>
+    /// Obtiene el puerto por el cual se reciben los comandos TCP 
+    /// se configura desde la base de datos
+    /// </summary>
+    public async Task<string> ObtenerPuertoComandosAsync()
+    {
+        using var conexion = _factory.Crear();
+
+        return await conexion.ExecuteScalarAsync<string>("SELECT \"ADM\".\"FN_ADM__OBTENER_PARAMETRO\"('puertoComandosRemotos')") ?? "0";
+    }
+
+
+    /// <summary>
     /// Verifica si el lector está activo en el sistema usando la ip 
     /// recibida como identificador
     /// </summary>
@@ -63,7 +74,7 @@ public class DatabaseOperations : IDatabaseService
             return _mapeo.ParsearEnumEstadoLector(valor);
 
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             await _logger.EscribirAsync($"{BaseDatos.ErrorEstadoLector} {ex.Message}", ip);
             return EnumEstadoLector.INACTIVO;

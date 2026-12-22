@@ -13,18 +13,18 @@ public enum EnumRespuestasHardware : byte
 
     SALIDA_AUTORIZADA = 0x03,
     SALIDA_NO_AUTORIZADA = 0x04,
-    
+
     ACCESO_AUTORIZADO = 0x05,
     ACCESO_NO_AUTORIZADO = 0x06,
-    
+
     REGISTRO_AUTORIZADO = 0x07,
     REGISTRO_NO_AUTORIZADO = 0x08,
-    
+
     PUERTA_ABIERTA = 0x09,
     PUERTA_CERRADA = 0x1B,
-    
+
     PARQUEADERO_SIN_CUPO = 0x1C,
-    
+
     QR_EXPIRADO = 0X7E,
 
     COMPROBANDO_COMUNICACION = 0xCC,

@@ -22,6 +22,7 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
+[Pp]roperties
 
 # .NET Core
 project.lock.json
@@ -55,3 +56,4 @@ nunit-*.xml
 
 # Configuración local — contiene cadenas de conexión, claves y puertos sensibles
 appsettings.json
+.vs

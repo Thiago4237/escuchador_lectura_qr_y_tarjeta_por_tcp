@@ -2,7 +2,7 @@
 using escuchadorQrTarjetas.Domain.Enums;
 using static escuchadorQrTarjetas.Domain.Constants.MensajesDelSistema;
 
-namespace escuchadorQrTarjetas.Services.Comunication;
+namespace escuchadorQrTarjetas.Services.Communication;
 
 public class RespuestaBuilder
 {
@@ -51,5 +51,5 @@ public class RespuestaBuilder
         return trama;
     }
 
-    
+
 }
