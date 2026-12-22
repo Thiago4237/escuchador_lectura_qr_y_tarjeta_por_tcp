@@ -172,7 +172,9 @@ static async Task<bool> InicializarPuertoAsync(ServiceProvider provider, IConfig
         var tcpSettings = provider.GetRequiredService<TcpSettings>();
         tcpSettings.Puerto = int.Parse(puerto);
         tcpSettings.PuertoComandoRemoto = int.Parse(puertoComandos);
-        tcpSettings.IpServidor = ObtenerIpLocal() ?? "0.0.0.0";
+        tcpSettings.IpServidor = "0.0.0.0";
+        // no se usa la ip del equipo ya que los comandos remotos requeririan cambio en el codigo de envio
+        //tcpSettings.IpServidor = ObtenerIpLocal() ?? "0.0.0.0"; 
 
         Log($"{BaseDatos.PuertoBase} {tcpSettings.Puerto}");
         return true;
